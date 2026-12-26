@@ -1146,6 +1146,15 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
 }else setSw(location.protocol==='file:'?'Aberto como arquivo: publique no GitHub Pages para instalar e usar offline.':'Este navegador não suporta o modo offline.');
 function showUpdate(){const el=document.getElementById('update');if(el){el.hidden=false}}
 
+/* iPhone, app instalado: detecta a tela encurtada pelo sistema (defeito do iOS) */
+function checkIosGap(){
+  const standalone=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const portrait=window.innerHeight>window.innerWidth;
+  const gap=portrait?screen.height-window.innerHeight:0;
+  document.documentElement.classList.toggle('iosgap',!!(ios&&standalone&&portrait&&gap>=30));
+}
+checkIosGap();window.addEventListener('resize',checkIosGap);window.addEventListener('orientationchange',()=>setTimeout(checkIosGap,300));
 loadStore();render();loadCatalog();
 if(UI.draft)document.addEventListener('pointerdown',()=>{unlockAudio();keepAwake(true)},{once:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(UI.info||UI.data||UI.finish)){UI.info=null;UI.data=false;UI.finish=null;renderSheet()}});

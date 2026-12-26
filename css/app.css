@@ -353,3 +353,24 @@ svg.body .m.f-hot,.lg.f-hot{fill:var(--accent);background:var(--accent)}
 .mcard.on{border-color:var(--ink)}
 .impbox{margin-top:10px;padding:12px;border:1.5px solid var(--p-blue);border-radius:6px}
 label.btn{cursor:pointer}
+
+/* campos de data no iPhone: sem largura mínima própria, para não invadir o campo ao lado */
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:block;min-height:44px;box-sizing:border-box}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+#wform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end}
+#wform label{min-width:0}
+#wform .btn{min-height:44px}
+input[type=date]{font-family:var(--body)!important;font-size:15px!important}
+@media (max-width:560px){#wform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#wform .btn{grid-column:1 / -1}}
+.mform label{min-width:0}
+
+/* iPhone, app instalado: o sistema encurta a tela pela altura da barra de status.
+   A faixa que sobra embaixo recebe a cor da barra de abas, e a folga do indicador de gestos não é somada de novo. */
+html.iosgap{background:var(--surface)}
+html.iosgap body{min-height:100vh}
+html.iosgap nav.tabs{padding-bottom:0}
+html.iosgap .rest{bottom:var(--nav-h)}
+html.iosgap body.resting .toast{bottom:calc(var(--nav-h) + 128px)}
+html.iosgap .toast{bottom:calc(var(--nav-h) + 70px)}
+html.iosgap body{padding-bottom:calc(var(--nav-h) + 24px)}
+html.iosgap body.resting{padding-bottom:calc(var(--nav-h) + 120px)}
