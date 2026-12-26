@@ -1,6 +1,6 @@
 /* Service worker: guarda o app inteiro no aparelho para funcionar sem internet.
    Ao mudar qualquer arquivo do app, aumente VERSION para os celulares baixarem a nova versão. */
-const VERSION='2026-12-26-2';
+const VERSION='2026-12-26-3';
 const CACHE='treino-'+VERSION;
 const FONT_CACHE='treino-fontes';
 const ASSETS=[

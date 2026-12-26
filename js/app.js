@@ -1136,6 +1136,7 @@ function setSw(t){SWSTATE=t;const el=document.getElementById('swstate');if(el)el
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
   navigator.serviceWorker.register('sw.js').then(reg=>{
     SWREG=reg;
+    if(navigator.onLine!==false)reg.update().catch(()=>{});
     const ready=()=>setSw('Pronto para funcionar sem internet.');
     if(reg.active)ready();
     const watch=w=>w&&w.addEventListener('statechange',()=>{if(w.state==='activated')ready();if(w.state==='installed'&&navigator.serviceWorker.controller)showUpdate()});
@@ -1144,7 +1145,12 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   }).catch(()=>setSw('O modo offline não pôde ser ativado neste navegador.'));
   let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 }else setSw(location.protocol==='file:'?'Aberto como arquivo: publique no GitHub Pages para instalar e usar offline.':'Este navegador não suporta o modo offline.');
-function showUpdate(){const el=document.getElementById('update');if(el){el.hidden=false}}
+// versão nova: aplica sozinha se não houver treino em andamento; senão mostra o aviso
+function showUpdate(){
+  if(!UI.draft&&SWREG&&SWREG.waiting){SWREG.waiting.postMessage('skipWaiting');return}
+  const el=document.getElementById('update');if(el){el.hidden=false}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SWREG&&navigator.onLine!==false)SWREG.update().catch(()=>{})});
 
 /* iPhone, app instalado: detecta a tela encurtada pelo sistema (defeito do iOS) */
 function checkIosGap(){
